@@ -1,29 +1,247 @@
+/* ==========================================================
+   LES LIGNES MAGIQUES POUR FORCER LE CENTRAGE DE REACT 
+   ========================================================== */
+html, body {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden; /* Empêche le défilement horizontal */
+}
+
+/* Vite et React créent une div <div id="root"> invisible. 
+   Il faut la forcer à prendre tout l'écran ! */
+#root {
+  width: 100vw; /* 100% de la largeur de l'écran visible */
+  min-height: 100vh;
+  display: flex;
+  justify-content: center; /* Centre le contenu horizontalement */
+}
+
+/* Le conteneur parent (dans App.jsx) */
+.app-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+/* ========================================================== */
+
+/* 1. Configuration des variables et réinitialisation */
 :root {
-  --primary: #4a90e2;
-  --success: #2ecc71;
-  --warning: #302d21;
-  --bg: #0f79e2;
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --bg-gradient: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  --card-bg: #ffffff;
+  --text-main: #1e293b;
+  --text-muted: #64748b;
+  --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
 }
 
-body { background-color: var(--bg); font-family: 'Arial', sans-serif; }
+* {
+  box-sizing: border-box; /* Évite que les paddings cassent la largeur */
+}
 
-.container { max-width: 800px; margin: 40px auto; padding: 20px; text-align: center; }
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg-gradient);
+  color: var(--text-main);
+}
 
-.header-title { font-size: 2.5rem; color: var(--primary); margin-bottom: 10px; }
+/* 2. Mise en page (Le secret du centrage) */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;      /* Centre ce bloc de 1000px au milieu */
+  padding: 2rem 1rem;
+  width: 100%;
+}
 
+header {
+  margin-bottom: 2.5rem;
+  text-align: center; /* Centre les titres pour un look "page unique" */
+}
+
+.header-title {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin: 0;
+  color: #0f172a;
+}
+
+/* 3. Barre de recherche */
+.search-container {
+  margin-bottom: 2.5rem;
+  max-width: 600px;   /* On réduit un peu la largeur de la barre */
+  margin-left: auto;  /* Centre la barre de recherche */
+  margin-right: auto;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 14px;
+  font-size: 1.1rem;
+  transition: all 0.2s;
+  outline: none;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.search-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+/* 4. Grille d'activités */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+/* 5. Cartes (Cards) */
 .card {
-  background: rgb(32, 124, 185);
-  border-radius: 12px;
-  padding: 20px;
-  margin-top: 20px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-  text-align: left;
+  background: var(--card-bg);
+  padding: 1.8rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  border: 1px solid #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s, box-shadow 0.2s;
 }
 
-.progress-bg { background: #eee; height: 12px; border-radius: 6px; margin: 10px 0; }
-.progress-bar { height: 100%; background: var(--success); border-radius: 6px; transition: width 1s; }
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+}
 
-.grid-feedback { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
-.box { padding: 10px; border-radius: 8px; font-size: 0.9rem; }
-.box-green { background: #159920; border-left: 5px solid var(--success); }
-.box-yellow { background: #0d1a06; border-left: 5px solid var(--warning); }
+.card h2 {
+  font-size: 1.3rem;
+  margin: 0.5rem 0;
+  color: #0f172a;
+}
+
+.card-description {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  flex-grow: 1; /* Pousse le bouton vers le bas si le texte est court */
+  margin: 1rem 0;
+}
+
+/* 6. Éléments UI (Badges, Boutons) */
+.badge {
+  display: inline-block;
+  align-self: flex-start; /* Ne prend que la largeur du texte */
+  padding: 0.3rem 0.8rem;
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-culture { background: #fce7f3; color: #9d174d; }
+.badge-edu { background: #dcfce7; color: #166534; }
+.badge-ent { background: #fef3c7; color: #92400e; }
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+  width: 100%; /* Le bouton prend toute la largeur de la carte */
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+}
+
+
+/* --- NOUVEAUX STYLES POUR LA PAGE --- */
+
+/* Boutons de Filtre */
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+}
+
+.filter-btn {
+  padding: 0.6rem 1.2rem;
+  border: 1px solid #e2e8f0;
+  background: white;
+  border-radius: 999px;
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all 0.2s;
+}
+
+.filter-btn:hover {
+  background: #f8fafc;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: white;
+  border-color: var(--primary);
+}
+
+.results-count {
+  text-align: center;
+  color: var(--text-muted);
+  margin-bottom: 2rem;
+  font-size: 0.95rem;
+}
+
+/* Intérieur de la carte */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-price {
+  font-weight: 800;
+  font-size: 1.2rem;
+  color: #0f172a;
+}
+
+.badge-cul { background: #fce7f3; color: #9d174d; } /* Culturelle */
+.badge-édu { background: #dcfce7; color: #166534; } /* Éducative */
+.badge-ent { background: #fef3c7; color: #92400e; } /* Entrepreneuriale */
+
+.card-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 1.5rem;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: auto; /* Pousse les tags tout en bas de la carte */
+}
+
+.tag {
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 0.75rem;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  font-weight: 500;
+}

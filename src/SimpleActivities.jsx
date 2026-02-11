@@ -1,61 +1,130 @@
 import React, { useState } from 'react';
+import './App.css';
 
-// 1. Nos données de test (remplaceront l'appel API pour l'instant)
-const fakeActivities = [
-  { id: 1, title: "Atelier Peinture", category: "Culturelle", age: "6-10 ans" },
-  { id: 2, title: "Découverte de la robotique", category: "Éducative", age: "10-15 ans" },
-  { id: 3, title: "Créer son petit stand de limonade", category: "Entrepreneuriale", age: "8-12 ans" }
+// 1. Vos données fixes avec les images et détails
+const activities = [
+  {
+    id: "a1",
+    title: "Dessin & Peinture",
+    description: "Créativité et imagination",
+    image: "https://images.unsplash.com/photo-1588072432836-e10032774350",
+    location: "Salle peinture",
+    date: "2026-02-15",
+    price: "15€"
+  },
+  {
+    id: "a2",
+    title: "Puzzle & Logique",
+    description: "Réflexion et concentration",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1RE6SCWzG8izz0FvbCBAC-632_pmM_dnLSA&s",
+    location: "Salle jeux",
+    date: "2026-02-16",
+    price: "12€"
+  },
+  {
+    id: "a3",
+    title: "Musique",
+    description: "Découverte des sons",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTzLD9KIu0v7DIgeC3qpE3HAerlFZxWkOvieA&s",
+    location: "Salle musique",
+    date: "2026-02-17",
+    price: "18€"
+  },
+  {
+    id: "a4",
+    title: "Sport & Mouvement",
+    description: "Apprendre en bougeant",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSO3oHENlseCVflk9JvQEgbUHwJI9IRlRXeCQ&s",
+    location: "Gymnase",
+    date: "2026-02-18",
+    price: "14€"
+  },
+  {
+    id: "a5",
+    title: "Danse",
+    description: "Expression corporelle et rythme",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRSzRXJT3cs2rNFMqalm-cCw9mDbpydl0YdRQ&s",
+    location: "Salle danse",
+    date: "2026-02-19",
+    price: "16€"
+  },
+  {
+    id: "a6",
+    title: "Robotique",
+    description: "Découverte de la robotique et programmation",
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdAXi1egGma0NezhLslyyG_pZae5vVp0ddaw&s",
+    location: "Salle robotique",
+    date: "2026-02-20",
+    price: "20€"
+  }
 ];
 
 export default function SimpleActivities() {
-  // 2. La mémoire du composant (l'état)
   const [searchText, setSearchText] = useState('');
 
-  // 3. La logique de filtrage
-  const filteredActivities = fakeActivities.filter(activity => {
-    // Si la barre de recherche est vide, on garde tout.
-    // Sinon, on regarde si le titre contient le texte tapé (en ignorant les majuscules).
-    return activity.title.toLowerCase().includes(searchText.toLowerCase());
+  // 2. Filtrage sécurisé basé sur la propriété 'title'
+  const filteredActivities = activities.filter(activity => {
+    const titre = activity.title || ""; 
+    return titre.toLowerCase().includes(searchText.toLowerCase());
   });
 
-  // 4. L'interface (ce qui s'affiche à l'écran)
   return (
-    <div className="p-8 max-w-4xl mx-auto bg-slate-50 min-h-screen">
-      
-      <h1 className="text-3xl font-bold text-slate-800 mb-6">Nos Activités</h1>
+    <div className="container">
+      <header>
+        <h1 className="header-title">Activités</h1>
+        <p>Découvrez nos ateliers créatifs, ludiques et sportifs</p>
+      </header>
 
-      {/* La barre de recherche */}
-      <div className="mb-8">
+      <div className="search-container">
         <input 
           type="text" 
           placeholder="Rechercher une activité..." 
           value={searchText}
           onChange={(e) => setSearchText(e.target.value)}
-          className="w-full p-3 border border-slate-300 rounded-lg shadow-sm"
+          className="search-input"
         />
       </div>
 
-      {/* La liste des résultats */}
-      <div className="grid sm:grid-cols-2 gap-4">
+      <div className="card-grid">
         {filteredActivities.length > 0 ? (
-          filteredActivities.map((activity) => (
-            <div key={activity.id} className="bg-white p-5 rounded-xl shadow-sm border border-slate-100">
-              <h2 className="text-xl font-semibold text-slate-800 mb-2">{activity.title}</h2>
-              <div className="flex gap-2">
-                <span className="px-2 py-1 bg-indigo-100 text-indigo-700 text-sm rounded-md">
-                  {activity.category}
-                </span>
-                <span className="px-2 py-1 bg-emerald-100 text-emerald-700 text-sm rounded-md">
-                  {activity.age}
-                </span>
+          filteredActivities.map((act) => (
+            /* J'ai ajouté overflow: hidden et padding: 0 ici pour que l'image touche les bords */
+            <div key={act.id} className="card" style={{ padding: 0, overflow: 'hidden' }}>
+              
+              {/* L'image de l'activité */}
+              <img 
+                src={act.image} 
+                alt={act.title} 
+                style={{ width: '100%', height: '200px', objectFit: 'cover' }}
+              />
+              
+              {/* Le reste du contenu avec un padding intérieur */}
+              <div style={{ padding: '1.5rem', display: 'flex', flexDirection: 'column', flexGrow: 1 }}>
+                <div className="card-header">
+                  <h2 style={{ margin: 0 }}>{act.title}</h2>
+                  <span className="card-price" style={{ color: '#6366f1' }}>{act.price}</span>
+                </div>
+                
+                <p className="card-description">{act.description}</p>
+                
+                <div className="card-meta" style={{ marginTop: 'auto' }}>
+                  <span>📅 {act.date}</span>
+                  <span>📍 {act.location}</span>
+                </div>
+
+                <button className="btn-primary" style={{ marginTop: '1rem' }}>
+                  Réserver
+                </button>
               </div>
+
             </div>
           ))
         ) : (
-          <p className="text-slate-500">Aucune activité trouvée avec ce nom.</p>
+          <p style={{ gridColumn: '1 / -1', textAlign: 'center', color: '#666' }}>
+            Aucune activité ne correspond à votre recherche.
+          </p>
         )}
       </div>
-
     </div>
   );
 }
